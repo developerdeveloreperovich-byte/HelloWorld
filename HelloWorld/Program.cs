@@ -10,32 +10,26 @@ namespace HelloWorld
     {
         static void Main(string[] args)
         {
-            Console.Write("Enter your score: ");
-            int score = int.Parse(Console.ReadLine());
+            Console.Write("Enter year = ");
+            int year = int.Parse(Console.ReadLine());
 
-            if (score < 0 || score > 100)
+            if (year <= 0)
             {
-                score = 0;
-            }
-
-            else if (score >= 90)
-            {
-                Console.WriteLine("Excelent");
-            }
-            else if (score >= 75)
-            {
-                Console.WriteLine("almost Excelent");
-            }
-            else if (score >= 60)
-            {
-                Console.WriteLine("very almost Excelent");
-            }
-            else if (score >= 0)
-            {
-                Console.WriteLine("not Excelent");
+                Console.WriteLine("Wrong year. It is not exist");
+                return;
             }
 
-            Console.WriteLine("score = " + score);
+            if (year % 400 == 0 || (year % 100 != 0 && year % 4 == 0))
+            {
+                Console.WriteLine("Year is VesoKosniy");
+                
+            }
+
+            else
+            {
+                Console.WriteLine("Year is not VesoKosniy");
+            }
+            
         }
     }
 
